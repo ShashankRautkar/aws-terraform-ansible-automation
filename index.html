@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Vortex Gaming — Independent gaming news, in-depth reviews, and curated picks for PC and console players." />
+  <title>Vortex Gaming — Next-Gen News, Reviews &amp; Games</title>
+  <style>
+    :root {
+      --bg-base: #0a0d14;
+      --bg-surface: #131824;
+      --bg-elevated: #1b2233;
+      --border: #263047;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #00e5ff;
+      --accent-magenta: #ff2a6d;
+      --accent-gold: #fbbf24;
+      --radius: 12px;
+      --max-width: 1180px;
+      --transition: 0.2s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      background: var(--accent-cyan);
+      color: #05080f;
+      font-weight: 700;
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 13, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-magenta));
+      display: grid;
+      place-items: center;
+      color: #05080f;
+    }
+
+    .nav-toggle {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+    }
+
+    .nav-toggle-label {
+      display: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+    }
+
+    .nav-toggle:focus-visible + .nav-toggle-label {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 8px;
+      transition: color var(--transition), background var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 5.5rem 0 4.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(0, 229, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(255, 42, 109, 0.14), transparent 45%),
+        linear-gradient(180deg, #0d1220 0%, var(--bg-base) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 54ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.4rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #05080f;
+    }
+
+    .btn-primary:hover {
+      background: #38ecff;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .hero-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-art {
+      height: 190px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(0, 229, 255, 0.25), rgba(255, 42, 109, 0.3)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.03) 0 12px,
+          transparent 12px 24px
+        );
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      padding: 0.75rem 0.5rem;
+      border-radius: 8px;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent-cyan);
+    }
+
+    .stat-box span {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .section-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Featured Games Carousel (Pure HTML/CSS Scroll-Snap) */
+    .carousel-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 1rem;
+      scrollbar-color: var(--border) transparent;
+      scrollbar-width: thin;
+    }
+
+    .carousel-slide {
+      flex: 0 0 calc((100% - 2.5rem) / 3);
+      min-width: 280px;
+      scroll-snap-align: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .carousel-slide:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .game-banner {
+      height: 165px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .banner-1 { background: linear-gradient(135deg, #0f2942, #007ea7); }
+    .banner-2 { background: linear-gradient(135deg, #3b0d2c, #c9184a); }
+    .banner-3 { background: linear-gradient(135deg, #1b2a1e, #2d6a4f); }
+    .banner-4 { background: linear-gradient(135deg, #2b193d, #7209b7); }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(10, 13, 20, 0.72);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .game-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .game-body h3 {
+      font-size: 1.15rem;
+    }
+
+    .game-body p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .carousel-nav a {
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-secondary);
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .carousel-nav a:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    /* Cards Grid (News & Reviews) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .card:hover {
+      border-color: rgba(0, 229, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .pill {
+      color: var(--accent-cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .read-more {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      align-self: flex-start;
+    }
+
+    .read-more:hover {
+      text-decoration: underline;
+    }
+
+    /* Reviews Styling */
+    .reviews-section {
+      background: linear-gradient(180deg, rgba(19, 24, 36, 0.5), var(--bg-base));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .score-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--accent-gold);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .score-bar {
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-gold));
+      border-radius: 999px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #070a10;
+      border-top: 1px solid var(--border);
+      padding: 3.5rem 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.8fr 1.2fr;
+      gap: 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-col h3 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .footer-col p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+      max-width: 36ch;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1;
+      min-width: 0;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .newsletter-form input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      list-style: none;
+    }
+
+    .social-links a {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .social-links a:hover {
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+    }
+
+    /* Tablet Breakpoint */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .carousel-slide {
+        flex: 0 0 calc((100% - 1.25rem) / 2);
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .nav-bar {
+        flex-wrap: wrap;
+        padding-block: 0.75rem;
+      }
+
+      .nav-toggle-label {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.75rem 0 0.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-toggle:checked ~ .nav-links {
+        display: flex;
+      }
+
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+
+      .carousel-slide {
+        flex: 0 0 88%;
+      }
+
+      .card-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html, .carousel-track {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand" aria-label="Vortex Gaming Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span>Vortex Gaming</span>
+      </a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </label>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" aria-current="page">Home</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#games">Games</a></li>
+          <li><a href="#media">Media</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge">Season Spotlight • Winter 2026</span>
+          <h1 id="hero-heading">Play Smarter. Discover <span>Next-Gen Worlds.</span></h1>
+          <p>
+            Unfiltered reviews, breaking industry news, and curated PC and console picks—built for players who care about craft, performance, and gameplay first.
+          </p>
+          <div class="hero-actions">
+            <a href="#games" class="btn btn-primary">Explore Featured Games</a>
+            <a href="#reviews" class="btn btn-secondary">Read Top Reviews</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Editorial highlights">
+          <div class="hero-art" aria-hidden="true">
+            <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+              <line x1="6" y1="12" x2="10" y2="12"></line>
+              <line x1="8" y1="10" x2="8" y2="14"></line>
+              <circle cx="15" cy="11" r="1"></circle>
+              <circle cx="17" cy="13" r="1"></circle>
+            </svg>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>480+</strong>
+              <span>Reviews</span>
+            </div>
+            <div class="stat-box">
+              <strong>60fps</strong>
+              <span>Benchmarks</span>
+            </div>
+            <div class="stat-box">
+              <strong>Daily</strong>
+              <span>Dispatches</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Games Carousel (Static HTML/CSS) -->
+    <section id="games" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-heading">Featured Games</h2>
+            <p>Scroll horizontally or use the quick jump buttons below to browse our current spotlight.</p>
+          </div>
+          <a href="#games" class="section-link">Browse Full Catalog &rarr;</a>
+        </div>
+
+        <div class="carousel-track" role="region" aria-label="Featured games carousel" tabindex="0">
+          <article id="slide-1" class="carousel-slide">
+            <div class="game-banner banner-1">
+              <span class="tag">Action RPG</span>
+              <span class="tag">PC • PS5 • Xbox</span>
+            </div>
+            <div class="game-body">
+              <h3>Starlight Protocol</h3>
+              <p>Command a modular orbital fleet and unravel a fractured AI conspiracy across 14 hand-crafted star systems.</p>
+              <div class="game-meta">
+                <span>Release: Out Now</span>
+                <a href="#reviews" class="read-more">Details &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="slide-2" class="carousel-slide">
+            <div class="game-banner banner-2">
+              <span class="tag">Cyberpunk Stealth</span>
+              <span class="tag">PC • PS5</span>
+            </div>
+            <div class="game-body">
+              <h3>Neon Requiem</h3>
+              <p>Vertical infiltration meets reactive synth-driven combat inside a rain-soaked megastructure that remembers your choices.</p>
+              <div class="game-meta">
+                <span>Release: Out Now</span>
+                <a href="#reviews" class="read-more">Details &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="slide-3" class="carousel-slide">
+            <div class="game-banner banner-3">
+              <span class="tag">Survival Strategy</span>
+              <span class="tag">PC • Steam Deck</span>
+            </div>
+            <div class="game-body">
+              <h3>Verdant Reach</h3>
+              <p>Rebuild an overgrown frontier colony using kinetic wind-power networks while adapting to dynamic seasonal storms.</p>
+              <div class="game-meta">
+                <span>Release: Q1 2027</span>
+                <a href="#news" class="read-more">Preview &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article id="slide-4" class="carousel-slide">
+            <div class="game-banner banner-4">
+              <span class="tag">Arena Battler</span>
+              <span class="tag">Cross-Platform</span>
+            </div>
+            <div class="game-body">
+              <h3>Aether Drift</h3>
+              <p>Zero-gravity 3v3 competitive bouts built around momentum physics, destructible arenas, and crisp rollback netcode.</p>
+              <div class="game-meta">
+                <span>Release: Open Beta</span>
+                <a href="#media" class="read-more">Watch &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <nav class="carousel-nav" aria-label="Featured games quick navigation">
+          <a href="#slide-1" aria-label="Jump to Starlight Protocol">1</a>
+          <a href="#slide-2" aria-label="Jump to Neon Requiem">2</a>
+          <a href="#slide-3" aria-label="Jump to Verdant Reach">3</a>
+          <a href="#slide-4" aria-label="Jump to Aether Drift">4</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Latest News -->
+    <section id="news" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="news-heading">Latest News</h2>
+            <p>Patch breakdowns, studio announcements, and hardware updates.</p>
+          </div>
+          <a href="#news" class="section-link">All News &rarr;</a>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-meta">
+              <span class="pill">Hardware</span>
+              <time datetime="2026-12-03">Dec 3, 2026</time>
+            </div>
+            <h3>Next-Gen Handheld OLED Refresh Promises 40% Better Battery Life</h3>
+            <p>A die-shrunk APU and adaptive 90Hz refresh rate bring quieter thermals without sacrificing frame pacing in AAA titles.</p>
+            <a href="#news" class="read-more" aria-label="Read more about Next-Gen Handheld OLED Refresh">Read article &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div class="card-meta">
+              <span class="pill">Esports</span>
+              <time datetime="2026-12-02">Dec 2, 2026</time>
+            </div>
+            <h3>Winter Invitational Finals Set New Peak Viewership Record</h3>
+            <p>A reverse sweep in the grand finals drew over 1.8 million concurrent viewers across global broadcast feeds.</p>
+            <a href="#news" class="read-more" aria-label="Read more about Winter Invitational Finals">Read article &rarr;</a>
+          </article>
+
+          <article id="media" class="card">
+            <div class="card-meta">
+              <span class="pill">Media &amp; Trailers</span>
+              <time datetime="2026-12-01">Dec 1, 2026</time>
+            </div>
+            <h3>Deep Dive: 12 Minutes of Uncut Gameplay From Ironbound</h3>
+            <p>New raw capture highlights the destructible physics engine, seamless co-op drop-ins, and reworked boss AI.</p>
+            <a href="#media" class="read-more" aria-label="Watch Ironbound gameplay deep dive">Watch breakdown &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Reviews -->
+    <section id="reviews" class="reviews-section" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="reviews-heading">Top Reviews</h2>
+            <p>Scored on gameplay depth, technical polish, and lasting value.</p>
+          </div>
+          <a href="#reviews" class="section-link">All Reviews &rarr;</a>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="review-header">
+              <div>
+                <span class="pill">PC • PS5</span>
+                <h3>Starlight Protocol</h3>
+              </div>
+              <div class="score-badge" aria-label="Score 9.5 out of 10">9.5</div>
+            </div>
+            <div class="score-bar" aria-hidden="true">
+              <div class="score-fill" style="width: 95%;"></div>
+            </div>
+            <p>A masterclass in systemic sci-fi storytelling with tactical combat that stays fresh well past the 60-hour mark.</p>
+            <a href="#reviews" class="read-more" aria-label="Read full review of Starlight Protocol">Full review &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div class="review-header">
+              <div>
+                <span class="pill">PC • PS5</span>
+                <h3>Neon Requiem</h3>
+              </div>
+              <div class="score-badge" aria-label="Score 9.0 out of 10">9.0</div>
+            </div>
+            <div class="score-bar" aria-hidden="true">
+              <div class="score-fill" style="width: 90%;"></div>
+            </div>
+            <p>Razor-sharp level design and an unforgettable soundtrack make every rooftop heist feel like a bespoke puzzle.</p>
+            <a href="#reviews" class="read-more" aria-label="Read full review of Neon Requiem">Full review &rarr;</a>
+          </article>
+
+          <article class="card">
+            <div class="review-header">
+              <div>
+                <span class="pill">Switch • PC</span>
+                <h3>Hollow Lantern</h3>
+              </div>
+              <div class="score-badge" aria-label="Score 8.8 out of 10">8.8</div>
+            </div>
+            <div class="score-bar" aria-hidden="true">
+              <div class="score-fill" style="width: 88%;"></div>
+            </div>
+            <p>Atmospheric, tightly paced, and visually distinct—an indie action-platformer that respects your time.</p>
+            <a href="#reviews" class="read-more" aria-label="Read full review of Hollow Lantern">Full review &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#home" class="brand" aria-label="Vortex Gaming Home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </span>
+            <span>Vortex Gaming</span>
+          </a>
+          <p>
+            Independent journalism, performance testing, and honest reviews for PC, console, and handheld gamers worldwide.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#news">Latest News</a></li>
+            <li><a href="#reviews">Game Reviews</a></li>
+            <li><a href="#games">Featured Games</a></li>
+            <li><a href="#media">Media &amp; Trailers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Weekly Dispatch</h3>
+          <p>Get our top reviews and weekend release radar every Friday.</p>
+          <form class="newsletter-form" action="#" method="post" aria-label="Newsletter signup">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" name="email" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+          <p class="form-note">Static placeholder form — no data is transmitted.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Vortex Gaming. All rights reserved.</p>
+        <ul class="social-links" aria-label="Social media links">
+          <li>
+            <a href="#about" aria-label="Follow on X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#about" aria-label="Watch on YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="4"></rect>
+                <polygon points="10 9 15 12 10 15 10 9"></polygon>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#about" aria-label="Join our Discord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

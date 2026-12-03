@@ -1,0 +1,20 @@
+# Credentials and local configuration
+*.pem
+*.key
+.env
+.aws/
+.ssh/
+inventory.ini
+# Terraform generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+# Editor and OS files
+*.swp
+*~
+.DS_Store
